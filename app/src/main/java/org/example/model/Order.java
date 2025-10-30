@@ -5,13 +5,13 @@ import java.util.List;
 
 public class Order {
     private final int id;
-    private List<Product> productList;
+    private List<OrderItem> itemList;
     private double total;
     private OrderStatus status;
 
     public Order(int id){
         this.id = id;
-        this.productList = new ArrayList<>();
+        this.itemList = new ArrayList<>();
         this.total = 0.0;
         this.status = OrderStatus.CREATED;
     }
@@ -24,12 +24,12 @@ public class Order {
 //        this.id = id;
 //    }
 
-    public List<Product> getProductList() {
-        return productList;
+    public List<OrderItem> getProductList() {
+        return itemList;
     }
 
-    public void setProductList(List<Product> productList) {
-        this.productList = productList;
+    public void setProductList(List<OrderItem> itemList) {
+        this.itemList = itemList;
     }
 
     public double getTotal() {
