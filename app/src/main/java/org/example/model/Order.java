@@ -7,11 +7,13 @@ public class Order {
     private final int id;
     private List<Product> productList;
     private double total;
+    private OrderStatus status;
 
     public Order(int id){
         this.id = id;
         this.productList = new ArrayList<>();
         this.total = 0.0;
+        this.status = OrderStatus.CREATED;
     }
 
     public int getId() {
@@ -36,5 +38,13 @@ public class Order {
 
     public void setTotal(double total) {
         this.total = total;
+    }
+
+    public OrderStatus getStatus(){
+        return this.status;
+    }
+
+    public void setStatus(OrderStatus status) {
+        this.status = status;
     }
 }
