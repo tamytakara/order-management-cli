@@ -1,7 +1,7 @@
 package org.example.model;
 
 public class OrderItem {
-    private Product product;
+    private final Product product;
     private int quantity;
 
     public OrderItem(Product product, int quantity){
@@ -13,9 +13,9 @@ public class OrderItem {
         return product;
     }
 
-    public void setProduct(Product product){
-        this.product = product;
-    }
+//    public void setProduct(Product product){
+//        this.product = product;
+//    }
 
     public int getQuantity() {
         return quantity;
@@ -23,5 +23,9 @@ public class OrderItem {
 
     public void setQuantity(int quantity){
         this.quantity = quantity;
+    }
+
+    public double calculateSubtotal(){
+        return product.getPrice() * quantity;
     }
 }

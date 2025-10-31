@@ -1,18 +1,18 @@
 package org.example.model;
 
+import org.example.service.CalculatePricingService;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class Order {
     private final int id;
     private List<OrderItem> itemList;
-    private double total;
     private OrderStatus status;
 
     public Order(int id){
         this.id = id;
         this.itemList = new ArrayList<>();
-        this.total = 0.0;
         this.status = OrderStatus.CREATED;
     }
 
@@ -20,11 +20,7 @@ public class Order {
         return id;
     }
 
-//    public void setId(int id) {
-//        this.id = id;
-//    }
-
-    public List<OrderItem> getProductList() {
+    public List<OrderItem> getItemList() {
         return itemList;
     }
 
@@ -33,11 +29,8 @@ public class Order {
     }
 
     public double getTotal() {
-        return total;
-    }
-
-    public void setTotal(double total) {
-        this.total = total;
+        CalculatePricingService calculatePricingService = new CalculatePricingService();
+        return calculatePricingService.calculateTotal(this);
     }
 
     public OrderStatus getStatus(){
