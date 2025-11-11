@@ -1,16 +1,29 @@
 package org.example.model;
 
 public class Product {
+    private int id;
     private String name;
     private double price;
-    private int stockQuantity;
+    private int stock;
 
-    public Product(String name, double price, int stockQuantity){
+    public Product(int id, String name, double price, int stock){
+        this.id = id;
         this.name = name;
         this.price = price;
-        this.stockQuantity = stockQuantity;
+        this.stock = stock;
     }
 
+    public Product(String name, double price, int stock) {
+        this(0, name, price, stock);
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
 
     public String getName() {
         return name;
@@ -28,11 +41,11 @@ public class Product {
         this.price = price;
     }
 
-    public int getStockQuantity() {
-        return stockQuantity;
+    public int getStock() {
+        return stock;
     }
 
-    public void setStockQuantity(int stockQuantity) {
-        this.stockQuantity = stockQuantity;
+    public void setStock(int stock) {
+        this.stock = stock;
     }
 }
